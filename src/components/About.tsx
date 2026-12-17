@@ -41,12 +41,14 @@ export function About() {
                 <div className="aspect-[4/5] overflow-hidden rounded-[1.25rem] border border-hairline bg-sand">
                   <img
                     src="/images/portrait.jpg"
-                    alt="Portrait of a young woman in patterned traditional attire."
-                    className="h-full w-full object-cover object-center [filter:saturate(0.82)_contrast(1.04)_sepia(0.04)]"
+                    alt="A smiling woman with red braids, sunglasses, and hoop earrings."
+                    width={1024}
+                    height={1536}
+                    className="h-full w-full object-cover object-top"
                     loading="lazy"
                   />
                 </div>
-                <figcaption className="absolute inset-x-4 bottom-4 rounded-xl border border-white/20 bg-canvas/92 p-5 backdrop-blur-md sm:inset-x-6 sm:bottom-6 sm:p-6">
+                <figcaption className="relative -mt-6 rounded-xl border border-hairline bg-canvas p-5 sm:mx-5 sm:-mt-10 sm:p-6">
                   <p className="font-display text-[1.55rem] leading-[1.15] text-ink sm:text-[1.8rem]">
                     “We are here to sensitize women about their rights, bodily
                     autonomy and worth. Every girl and woman has the right to
