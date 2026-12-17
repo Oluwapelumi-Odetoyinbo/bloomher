@@ -35,8 +35,9 @@ export function Plan() {
                   {site.launch}
                 </p>
                 <p className="mt-4 max-w-sm text-sm leading-relaxed text-canvas/60">
-                  One community. A pilot designed with local women, measured
-                  honestly, and documented so it can be repeated.
+                  Our first outreach will take place in the {site.outreachLocation}.
+                  The pilot will be designed with local women and documented so
+                  it can be repeated.
                 </p>
               </div>
             </Reveal>
@@ -72,14 +73,14 @@ export function Plan() {
                 >
                   <span
                     className={`absolute -left-[2.05rem] top-1.5 h-3 w-3 rounded-full border-2 sm:-left-[2.55rem] ${
-                      item.current
-                        ? "border-coral bg-coral shadow-[0_0_0_5px_rgba(204,120,92,0.14)]"
+                      item.featured
+                        ? "border-coral bg-coral shadow-[0_0_0_5px] shadow-coral/20"
                         : "border-hairline bg-canvas"
                     }`}
                   />
                   <p
                     className={`font-mono text-[0.625rem] uppercase tracking-[0.16em] ${
-                      item.current ? "text-coral-deep" : "text-muted-soft"
+                      item.featured ? "text-coral-deep" : "text-muted-soft"
                     }`}
                   >
                     {item.date}

@@ -15,40 +15,43 @@ export type TimelineItem = {
   date: string;
   title: string;
   description: string;
-  current?: boolean;
+  featured?: boolean;
 };
 
 export type GivingTier = {
   amount: number;
+  amountUsd: string;
   label: string;
-  impact: string;
 };
 
 export const site = {
-  name: "BloomHer",
-  fullName: "BloomHer Initiative",
+  name: "Afrifemfirst",
+  fullName: "Afrifemfirst",
   tagline: "For every girl. For every mother.",
   description:
     "A new Nigerian charity working at the intersection of period poverty, maternal health, and feminist education for girls.",
-  email: "hello@bloomher.org",
+  email: "Afrifemfirst@gmail.com",
   location: "Lagos, Nigeria",
-  launch: "June 2026",
+  launch: "Community pilot",
+  outreachLocation: "rural parts of Abuja",
   socials: [
-    { label: "Instagram", href: "https://instagram.com/bloomher" },
-    { label: "X / Twitter", href: "https://x.com/bloomher" },
-    { label: "LinkedIn", href: "https://linkedin.com/company/bloomher" },
+    { label: "Instagram", href: "https://www.instagram.com/AfriFemFirst/" },
+    { label: "TikTok", href: "https://www.tiktok.com/@afrifemfirst2" },
+    { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61597341580417" },
+    { label: "X", href: "https://x.com/afrifemfirst" },
   ],
   nav: [
     { label: "Why we exist", href: "#why" },
     { label: "What we do", href: "#programs" },
     { label: "The plan", href: "#plan" },
     { label: "Get involved", href: "#involved" },
+    { label: "Contact us", href: "#contact" },
   ],
   hero: {
-    eyebrow: "A new Nigerian charity · Launching 2026",
+    eyebrow: "An African initiative for girls and mothers",
     headline: ["No girl should choose between her", "period", "and her", "future."],
     body:
-      "BloomHer is building a Nigeria where periods don't end education, motherhood doesn't end lives, and every girl grows up knowing her body and her voice belong to her.",
+      "Afrifemfirst is building an Africa where periods don't end education, motherhood doesn't end lives, and every girl grows up knowing her body and her voice belong to her.",
     primaryCta: "Fund the first outreach",
     secondaryCta: "See the plan",
     note: "One community. One careful beginning. A model built to travel.",
@@ -82,7 +85,7 @@ export const site = {
       "And feminism is not a foreign idea imported into a girl's life. It is the everyday practice of giving her accurate information, safe spaces, and the confidence to name what she wants. We start early, because girls deserve more than survival. They deserve a life they get to shape.",
     ],
     vision:
-      "A Nigeria where every girl can bleed without shame, every mother can birth without fear, and every girl can grow without limits.",
+      "An Africa where every girl can bleed without shame, every mother can birth without fear, and every girl can grow without limits.",
     mission:
       "To remove the everyday barriers that keep girls out of school and women out of safe care — with products, services, and feminist education that meet girls and mothers where they are.",
     objectives: [
@@ -160,42 +163,41 @@ export const site = {
   ] satisfies Program[],
   timeline: [
     {
-      date: "Feb 2026",
+      date: "Preparation",
       title: "Listen & build",
       description:
         "Community listening sessions, volunteer recruitment, partner conversations, and registration. Publicity begins.",
     },
     {
-      date: "Jun 2026",
+      date: "Pilot",
       title: "First outreach",
       description:
-        "One Nigerian community. A pilot with dignity kits, safe-motherhood kits, and the first girls' circles.",
-      current: true,
+        "A community pilot in the rural parts of Abuja with dignity kits, safe-motherhood kits, and the first girls' circles.",
+      featured: true,
     },
     {
-      date: "Sep 2026",
+      date: "Follow-up",
       title: "Learn in public",
       description:
         "Follow-up visits, feedback from girls and mothers, and our first honest impact report.",
     },
     {
-      date: "2027",
+      date: "Expansion",
       title: "Grow carefully",
       description:
         "Three states, thirty schools, and a volunteer network trained to hold the standard.",
     },
     {
-      date: "2030",
+      date: "Long term",
       title: "A model for Africa",
       description:
         "Share the playbook, partner locally, and take the model beyond Nigeria without losing its roots.",
     },
   ] satisfies TimelineItem[],
   givingTiers: [
-    { amount: 2500, label: "A month of pads", impact: "for one girl" },
-    { amount: 10000, label: "A reusable pad kit", impact: "plus a girls' circle session" },
-    { amount: 25000, label: "A clean birth kit", impact: "for one mother" },
-    { amount: 50000, label: "Emergency transport", impact: "for five women in labour" },
+    { amount: 2500, amountUsd: "$2.50", label: "Pads for one month" },
+    { amount: 25000, amountUsd: "$25", label: "A waterproof bed for mothers" },
+    { amount: 50000, amountUsd: "$210", label: "Solar power for a ward" },
   ] satisfies GivingTier[],
   supplyItems: [
     "New, sealed sanitary pads",
@@ -220,11 +222,11 @@ export const site = {
   faqs: [
     {
       q: "Are you registered yet?",
-      a: "BloomHer is a newly forming charity in Nigeria. Registration is in progress. We will publish our registration details before the first public donation drive.",
+      a: "Afrifemfirst is a newly forming charity in Nigeria. Registration is in progress. We will publish our registration details before the first public donation drive.",
     },
     {
       q: "Where will the first outreach happen?",
-      a: "We are in conversation with community partners in Lagos and one additional state. We will announce the exact community once safeguarding, consent, and local partnerships are confirmed.",
+      a: "The first outreach will happen in the rural parts of Abuja.",
     },
     {
       q: "Can I donate physical items?",

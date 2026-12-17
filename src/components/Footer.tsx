@@ -17,9 +17,9 @@ export function Footer({ onDonate, onVolunteer, onSupplies }: FooterProps) {
     event.preventDefault();
     if (!email.trim()) return;
 
-    const subject = encodeURIComponent("BloomHer field notes — subscribe");
+    const subject = encodeURIComponent("Afrifemfirst field notes — subscribe");
     const body = encodeURIComponent(
-      `Please add ${email.trim()} to the BloomHer field notes list.`,
+      `Please add ${email.trim()} to the Afrifemfirst field notes list.`,
     );
     window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
     setStatus("opened");
@@ -30,7 +30,7 @@ export function Footer({ onDonate, onVolunteer, onSupplies }: FooterProps) {
       <div className="container-page py-16 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
-            <a href="#top" aria-label="BloomHer home">
+            <a href="#top" aria-label="Afrifemfirst home">
               <Logo light />
             </a>
             <p className="mt-5 max-w-sm text-sm leading-[1.75] text-canvas/55">
@@ -52,7 +52,7 @@ export function Footer({ onDonate, onVolunteer, onSupplies }: FooterProps) {
               ))}
             </div>
             <p className="mt-6 max-w-sm text-[0.6875rem] leading-relaxed text-canvas/30">
-              BloomHer Initiative is a newly forming charity in Nigeria.
+              Afrifemfirst is a newly forming charity in Nigeria.
               Registration details will be published before the first public
               donation drive.
             </p>
@@ -114,7 +114,7 @@ export function Footer({ onDonate, onVolunteer, onSupplies }: FooterProps) {
               </li>
               <li>
                 <a
-                  href={`mailto:${site.email}?subject=Partnership%20with%20BloomHer`}
+                  href={`mailto:${site.email}?subject=Partnership%20with%20Afrifemfirst`}
                   className="text-[0.8125rem] text-canvas/60 transition-colors hover:text-canvas"
                 >
                   Partner with us
@@ -149,7 +149,7 @@ export function Footer({ onDonate, onVolunteer, onSupplies }: FooterProps) {
                 <button
                   type="submit"
                   aria-label="Subscribe to field notes"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-coral text-white transition-colors hover:bg-coral-deep"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-coral text-ink transition-colors hover:bg-amber"
                 >
                   {status === "opened" ? (
                     <Check size={16} />
@@ -171,7 +171,7 @@ export function Footer({ onDonate, onVolunteer, onSupplies }: FooterProps) {
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 text-[0.6875rem] text-canvas/30 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 BloomHer Initiative. All rights reserved.</p>
+          <p>© 2026 Afrifemfirst. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span>Photography via Pexels</span>
             <a href="#top" className="transition-colors hover:text-canvas">

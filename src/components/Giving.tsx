@@ -39,7 +39,7 @@ export function Giving({ onDonate, onVolunteer }: GivingProps) {
                     size="lg"
                     className="border-transparent"
                   >
-                    Give once or monthly
+                    Donate by bank transfer
                     <ArrowUpRight size={16} strokeWidth={1.8} />
                   </Button>
                   <Button
@@ -60,20 +60,23 @@ export function Giving({ onDonate, onVolunteer }: GivingProps) {
                       key={tier.amount}
                       className="flex items-start justify-between gap-5 border-b border-white/15 py-4 first:pt-1 last:border-0 last:pb-1"
                     >
-                      <p className="display shrink-0 text-[1.6rem] leading-none text-white">
-                        ₦{tier.amount.toLocaleString("en-NG")}
-                      </p>
+                      <div className="shrink-0">
+                        <p className="display text-[1.6rem] leading-none text-white">
+                          ₦{tier.amount.toLocaleString("en-NG")}
+                        </p>
+                        <p className="mt-1.5 text-xs text-white/85">
+                          {tier.amountUsd} USD
+                        </p>
+                      </div>
                       <p className="text-right text-[0.8125rem] leading-snug text-white/85">
                         {tier.label}
-                        <span className="mt-0.5 block text-[0.6875rem] leading-snug text-white/50">
-                          {tier.impact}
-                        </span>
                       </p>
                     </div>
                   ))}
                 </div>
                 <p className="mt-3 text-[0.6875rem] leading-relaxed text-white/50">
-                  Suggested amounts. Every public gift will be tracked against a
+                  Suggested gifts in NGN and USD.
+                  Every public gift will be tracked against a
                   budget line and summarised in our impact report.
                 </p>
               </div>

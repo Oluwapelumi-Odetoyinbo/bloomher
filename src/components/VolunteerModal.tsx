@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowUpRight, Check, Mail, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import { site } from "../content/site";
-import { openMailto } from "../lib/format";
+import { submitApplication } from "../lib/submitApplication";
 import { Button } from "./Button";
 import { Modal } from "./Modal";
 
@@ -25,74 +25,71 @@ export function VolunteerModal({ open, onClose }: VolunteerModalProps) {
     if (open) setSent(false);
   }, [open]);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submitting || !safeguarding) return;
 
-    const subject = `Volunteer application — ${role}`;
-    const body = [
-      "Hello BloomHer,",
-      "",
-      "I would like to volunteer.",
-      "",
-      `Name: ${name}`,
-      `Email: ${email}`,
-      phone ? `Phone: ${phone}` : "",
-      `Location: ${location}`,
-      `Role: ${role}`,
-      `Availability: ${availability || "Not specified"}`,
-      message ? `About me: ${message}` : "",
-      "",
-      "I confirm I am 18 or older, or I will provide guardian consent before working directly with girls.",
-      "",
-      "Thank you.",
-    ]
-      .filter(Boolean)
-      .join("\n");
+    setSubmitting(true);
+    setError("");
 
-    openMailto(site.email, subject, body);
-    setSent(true);
+    try {
+      await submitApplication("Volunteer application", {
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        location: location.trim(),
+        role,
+        availability: availability.trim(),
+        message: message.trim(),
+        safeguarding: "Accepted age or guardian consent requirement and safeguarding guidelines",
+      });
+
+      setSent(true);
+      setName("");
+      setEmail("");
+      setPhone("");
+      setLocation("");
+      setRole(site.volunteerRoles[0]);
+      setAvailability("");
+      setMessage("");
+      setSafeguarding(false);
+    } catch {
+      setError("We couldn't confirm your submission. Your answers are still here. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <Modal
       open={open}
       onClose={onClose}
-      eyebrow={sent ? "One more step" : "Give your time"}
-      title={sent ? "Your application is ready" : "Join the first team"}
-      maxWidth="max-w-xl"
+      eyebrow={sent ? undefined : "Give your time"}
+      title={sent ? "Application received" : "Join the first team"}
+      maxWidth={sent ? "max-w-md" : "max-w-xl"}
     >
       {sent ? (
-        <div>
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-soft text-coral-deep">
-            <Check size={22} strokeWidth={2} />
+        <div className="grid gap-5">
+          <div
+            role="status"
+            className="flex items-start gap-3 rounded-xl border border-hairline bg-soft p-4"
+          >
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-coral-deep text-white">
+              <Check size={19} strokeWidth={2.25} aria-hidden="true" />
+            </span>
+            <p className="text-sm leading-relaxed text-body">
+              <strong className="block font-semibold text-ink">
+                Thank you for volunteering.
+              </strong>
+              Afrifemfirst will follow up at the email address you provided.
+            </p>
           </div>
-          <p className="mt-5 text-sm leading-[1.75] text-body">
-            Your email app should now be open with your volunteer application
-            for <strong className="font-medium text-ink">{role}</strong>. Send
-            it, and we will reply within five working days.
-          </p>
-          <div className="mt-5 rounded-xl border border-hairline bg-soft p-4 text-[0.8125rem] leading-relaxed text-body">
-            If your email app did not open, write to{" "}
-            <a
-              href={`mailto:${site.email}`}
-              className="font-medium text-coral-deep link-underline"
-            >
-              {site.email}
-            </a>{" "}
-            with your name, location, and the role you are interested in.
-          </div>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Button onClick={onClose} className="flex-1">
-              Done
-            </Button>
-            <Button
-              onClick={() => setSent(false)}
-              variant="secondary"
-              className="flex-1"
-            >
-              Edit application
-            </Button>
-          </div>
+          <Button onClick={onClose} className="w-full">
+            Done
+          </Button>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5">
@@ -186,7 +183,7 @@ export function VolunteerModal({ open, onClose }: VolunteerModalProps) {
               type="text"
               value={availability}
               onChange={(event) => setAvailability(event.target.value)}
-              placeholder="e.g. weekends, 4 hours a month, June outreach"
+              placeholder="e.g. weekends or 4 hours a month"
               className="field"
             />
           </div>
@@ -210,27 +207,24 @@ export function VolunteerModal({ open, onClose }: VolunteerModalProps) {
               required
               checked={safeguarding}
               onChange={(event) => setSafeguarding(event.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-[#a9583e]"
+              className="mt-0.5 h-4 w-4 accent-coral-deep"
             />
             <span className="text-[0.75rem] leading-relaxed text-body">
               I am 18 or older, or I will provide guardian consent before
-              working directly with girls. I agree to follow BloomHer's
+              working directly with girls. I agree to follow Afrifemfirst's
               safeguarding and confidentiality guidelines.
             </span>
           </label>
 
-          <div className="flex flex-col gap-3 border-t border-hairline pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="flex items-center gap-1.5 text-[0.6875rem] text-muted">
-              <Mail size={13} />
-              Opens your email app
-            </p>
+          {error && <p role="alert" className="text-sm text-coral-deep">{error}</p>}
+          <div className="flex justify-end border-t border-hairline pt-5">
             <Button
               type="submit"
               size="lg"
-              disabled={!safeguarding}
+              disabled={!safeguarding || submitting}
               className="group sm:min-w-52"
             >
-              Send application
+              {submitting ? "Submitting…" : "Submit application"}
               <ArrowUpRight
                 size={16}
                 strokeWidth={1.8}

@@ -23,7 +23,7 @@ const involvementCards = [
     eyebrow: "Give money",
     title: "Fund a dignity kit",
     body:
-      "One-time or monthly. Every gift is tied to a budget line and reported back in plain language.",
+      "Give by bank transfer. Every gift is tied to a budget line and reported back in plain language.",
     icon: HandHeart,
     action: "Donate",
   },
@@ -75,7 +75,7 @@ export function Involved({
             <Reveal>
               <SectionLabel light>Get involved</SectionLabel>
               <h2 className="display mt-6 max-w-[11ch] text-[clamp(2.8rem,4.7vw,4.7rem)] text-canvas">
-                You don't have to wait until June.
+                Help shape the first outreach.
               </h2>
               <p className="mt-7 max-w-md text-[0.9375rem] leading-[1.75] text-canvas/60">
                 The first outreach is being built now. Your money, your

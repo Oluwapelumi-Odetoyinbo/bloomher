@@ -58,7 +58,7 @@ export function Modal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`modal-panel relative my-auto max-h-[94vh] w-full overflow-y-auto rounded-t-2xl border border-hairline bg-canvas shadow-[0_30px_100px_rgba(20,20,19,0.28)] sm:rounded-2xl ${maxWidth}`}
+        className={`modal-panel relative my-auto max-h-[94vh] w-full overflow-y-auto rounded-t-2xl border border-hairline bg-canvas shadow-[0_30px_100px] shadow-ink/30 sm:rounded-2xl ${maxWidth}`}
       >
         <div className="sticky top-0 z-10 flex items-start justify-between gap-6 border-b border-hairline bg-canvas/95 px-5 py-5 backdrop-blur-sm sm:px-8">
           <div>

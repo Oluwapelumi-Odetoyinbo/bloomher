@@ -19,7 +19,7 @@ export function FAQ() {
                 missing, write to us and we will add it.
               </p>
               <a
-                href={`mailto:${site.email}?subject=Question%20about%20BloomHer`}
+                href={`mailto:${site.email}?subject=Question%20about%20Afrifemfirst`}
                 className="mt-4 inline-block text-sm font-medium text-coral-deep link-underline"
               >
                 Ask us anything

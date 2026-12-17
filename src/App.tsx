@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { About } from "./components/About";
+import { Contact } from "./components/Contact";
 import { DonateModal } from "./components/DonateModal";
 import { FAQ } from "./components/FAQ";
 import { FieldNote } from "./components/FieldNote";
@@ -56,6 +57,7 @@ function App() {
         />
         <FAQ />
         <Founder />
+        <Contact />
       </main>
 
       <Footer

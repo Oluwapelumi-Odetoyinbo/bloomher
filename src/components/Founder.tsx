@@ -12,7 +12,7 @@ export function Founder() {
             </div>
             <p className="eyebrow mt-5 text-muted">A note from our founder</p>
             <blockquote className="display mt-6 text-[clamp(1.95rem,3.6vw,3.3rem)] leading-[1.1] text-ink">
-              “I started BloomHer because I kept meeting girls who were
+              “I started Afrifemfirst because I kept meeting girls who were
               brilliant, curious, and already being told to shrink. I want us to
               be the adults who don't look away.”
             </blockquote>
@@ -20,7 +20,7 @@ export function Founder() {
               Queen · Founder, {site.name}
             </p>
             <p className="mx-auto mt-8 max-w-xl text-sm leading-[1.75] text-body">
-              BloomHer is being built in public, with the girls and mothers it
+              Afrifemfirst is being built in public, with the girls and mothers it
               serves. If you want to help shape the first chapter, write to us.
             </p>
             <a

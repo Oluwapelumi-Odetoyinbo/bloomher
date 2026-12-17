@@ -24,7 +24,7 @@ export function Marquee() {
                 className="flex shrink-0 items-center gap-8 font-mono text-[0.625rem] uppercase tracking-[0.18em] text-muted sm:gap-12"
               >
                 {item}
-                <FlowerMark className="h-2.5 w-2.5 text-coral/70" />
+                <FlowerMark className="h-2.5 w-2.5 text-amber" />
               </span>
             ))}
           </div>

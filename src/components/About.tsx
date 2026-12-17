@@ -48,11 +48,12 @@ export function About() {
                 </div>
                 <figcaption className="absolute inset-x-4 bottom-4 rounded-xl border border-white/20 bg-canvas/92 p-5 backdrop-blur-md sm:inset-x-6 sm:bottom-6 sm:p-6">
                   <p className="font-display text-[1.55rem] leading-[1.15] text-ink sm:text-[1.8rem]">
-                    “We are not here to save girls. We are here to remove what
-                    is in their way.”
+                    “We are here to sensitize women about their rights, bodily
+                    autonomy and worth. Every girl and woman has the right to
+                    dignity and equality.”
                   </p>
                   <p className="mt-3 font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-muted">
-                    The BloomHer founding note
+                    The Afrifemfirst founding note
                   </p>
                 </figcaption>
               </figure>

@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowUpRight, Check, Mail, Package } from "lucide-react";
+import { ArrowUpRight, Check, Package } from "lucide-react";
 import { site } from "../content/site";
-import { openMailto } from "../lib/format";
+import { submitApplication } from "../lib/submitApplication";
 import { Button } from "./Button";
 import { Modal } from "./Modal";
 
@@ -18,6 +18,7 @@ export function SuppliesModal({ open, onClose }: SuppliesModalProps) {
   const [handover, setHandover] = useState("Drop-off");
   const [note, setNote] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
   useEffect(() => {
@@ -36,84 +37,67 @@ export function SuppliesModal({ open, onClose }: SuppliesModalProps) {
     setError("");
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submitting) return;
     if (items.length === 0) {
       setError("Please choose at least one item you would like to donate.");
       return;
     }
     setError("");
 
-    const subject = `Supply donation — ${items.length} item${items.length > 1 ? "s" : ""}`;
-    const body = [
-      "Hello BloomHer,",
-      "",
-      "I would like to donate supplies.",
-      "",
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Location: ${location}`,
-      `Handover preference: ${handover}`,
-      "",
-      "Items:",
-      ...items.map((item) => `- ${item}`),
-      note ? `\nNote: ${note}` : "",
-      "",
-      "Please send me the nearest drop-off address or pickup details.",
-      "",
-      "Thank you.",
-    ]
-      .filter(Boolean)
-      .join("\n");
+    setSubmitting(true);
+    try {
+      await submitApplication("Supply donation offer", {
+        name: name.trim(),
+        email: email.trim(),
+        location: location.trim(),
+        items: items.join("\n"),
+        handover,
+        note: note.trim(),
+      });
 
-    openMailto(site.email, subject, body);
-    setSent(true);
+      setSent(true);
+      setName("");
+      setEmail("");
+      setLocation("");
+      setItems([]);
+      setHandover("Drop-off");
+      setNote("");
+    } catch {
+      setError("We couldn't confirm your offer. Your answers are still here. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <Modal
       open={open}
       onClose={onClose}
-      eyebrow={sent ? "One more step" : "Give supplies"}
-      title={sent ? "Your donation is ready" : "Send what girls need"}
-      maxWidth="max-w-2xl"
+      eyebrow={sent ? undefined : "Give supplies"}
+      title={sent ? "Supply offer received" : "Send what girls need"}
+      maxWidth={sent ? "max-w-md" : "max-w-2xl"}
     >
       {sent ? (
-        <div>
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-soft text-coral-deep">
-            <Check size={22} strokeWidth={2} />
+        <div className="grid gap-5">
+          <div
+            role="status"
+            className="flex items-start gap-3 rounded-xl border border-hairline bg-soft p-4"
+          >
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-coral-deep text-white">
+              <Check size={19} strokeWidth={2.25} aria-hidden="true" />
+            </span>
+            <p className="text-sm leading-relaxed text-body">
+              <strong className="block font-semibold text-ink">
+                Thank you for offering supplies.
+              </strong>
+              Afrifemfirst will email you to coordinate the handover.
+            </p>
           </div>
-          <p className="mt-5 text-sm leading-[1.75] text-body">
-            Your email app should now be open with a supply donation list. Send
-            it, and we will reply with the nearest drop-off address or arrange a
-            bulk pickup.
-          </p>
-          <div className="mt-5 rounded-xl border border-hairline bg-soft p-4">
-            <p className="eyebrow text-muted">Your items</p>
-            <ul className="mt-3 space-y-2">
-              {items.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-center gap-2 text-[0.8125rem] text-body"
-                >
-                  <Check size={13} className="text-coral-deep" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Button onClick={onClose} className="flex-1">
-              Done
-            </Button>
-            <Button
-              onClick={() => setSent(false)}
-              variant="secondary"
-              className="flex-1"
-            >
-              Edit donation
-            </Button>
-          </div>
+          <Button onClick={onClose} className="w-full">
+            Done
+          </Button>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5">
@@ -148,7 +132,7 @@ export function SuppliesModal({ open, onClose }: SuppliesModalProps) {
                     type="checkbox"
                     checked={items.includes(item)}
                     onChange={() => toggleItem(item)}
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-[#a9583e]"
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-coral-deep"
                   />
                   <span className="text-[0.8125rem] leading-snug text-body">
                     {item}
@@ -240,13 +224,9 @@ export function SuppliesModal({ open, onClose }: SuppliesModalProps) {
             </p>
           ) : null}
 
-          <div className="flex flex-col gap-3 border-t border-hairline pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="flex items-center gap-1.5 text-[0.6875rem] text-muted">
-              <Mail size={13} />
-              Opens your email app
-            </p>
-            <Button type="submit" size="lg" className="group sm:min-w-52">
-              Send donation
+          <div className="flex justify-end border-t border-hairline pt-5">
+            <Button type="submit" size="lg" disabled={submitting} className="group sm:min-w-52">
+              {submitting ? "Submitting…" : "Submit supply offer"}
               <ArrowUpRight
                 size={16}
                 strokeWidth={1.8}

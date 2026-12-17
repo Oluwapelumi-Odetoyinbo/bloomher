@@ -55,7 +55,7 @@ export function Nav({ onDonate, onVolunteer }: NavProps) {
       <div className="container-page flex h-[74px] items-center justify-between gap-6">
         <a
           href="#top"
-          aria-label="BloomHer home"
+          aria-label="Afrifemfirst home"
           onClick={close}
           className="relative z-10 shrink-0"
         >
@@ -97,7 +97,7 @@ export function Nav({ onDonate, onVolunteer }: NavProps) {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
-          className="relative z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline bg-canvas text-ink lg:hidden"
+          className="relative z-10 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-hairline bg-canvas text-ink lg:hidden"
         >
           {open ? <X size={19} /> : <Menu size={19} />}
         </button>
@@ -109,20 +109,17 @@ export function Nav({ onDonate, onVolunteer }: NavProps) {
           id="mobile-menu"
           className="fixed inset-x-0 bottom-0 top-[74px] z-40 overflow-y-auto border-t border-hairline bg-canvas lg:hidden"
         >
-          <div className="container-page flex min-h-full flex-col pb-8 pt-8">
+          <div className="container-page pb-8 pt-4">
             <nav aria-label="Mobile navigation" className="flex flex-col">
-              {site.nav.map((item, index) => (
+              {site.nav.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={close}
-                  className="group flex items-center justify-between border-b border-hairline py-5"
+                  className="group flex items-center border-b border-hairline py-4"
                 >
                   <span className="display text-[2.15rem] leading-none text-ink transition-colors group-hover:text-coral-deep">
                     {item.label}
-                  </span>
-                  <span className="font-mono text-[0.625rem] text-muted-soft">
-                    0{index + 1}
                   </span>
                 </a>
               ))}
@@ -153,7 +150,7 @@ export function Nav({ onDonate, onVolunteer }: NavProps) {
               </Button>
             </div>
 
-            <div className="mt-auto pt-10">
+            <div className="mt-8 border-t border-hairline pt-5">
               <p className="eyebrow text-muted">Write to us</p>
               <a
                 href={`mailto:${site.email}`}
@@ -162,7 +159,7 @@ export function Nav({ onDonate, onVolunteer }: NavProps) {
                 {site.email}
               </a>
               <p className="mt-5 text-xs leading-relaxed text-muted">
-                {site.location} · First outreach {site.launch}
+                {site.location}
               </p>
             </div>
           </div>
