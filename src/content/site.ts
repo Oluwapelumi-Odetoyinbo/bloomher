@@ -38,7 +38,7 @@ export const site = {
     { label: "Instagram", href: "https://www.instagram.com/AfriFemFirst/" },
     { label: "TikTok", href: "https://www.tiktok.com/@afrifemfirst2" },
     { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61597341580417" },
-    { label: "X", href: "https://x.com/afrifemfirst" },
+    { label: "X", href: "https://x.com/afrifemfirst2?s=11" },
   ],
   nav: [
     { label: "Why we exist", href: "#why" },
@@ -195,9 +195,9 @@ export const site = {
     },
   ] satisfies TimelineItem[],
   givingTiers: [
-    { amount: 2500, amountUsd: "$2.50", label: "Pads for one month" },
-    { amount: 25000, amountUsd: "$25", label: "A waterproof bed for mothers" },
-    { amount: 50000, amountUsd: "$210", label: "Solar power for a ward" },
+    { amount: 2500, amountUsd: "$1.79", label: "Pads for one month" },
+    { amount: 25000, amountUsd: "$17.88", label: "A waterproof bed for mothers" },
+    { amount: 250000, amountUsd: "$178.76", label: "Solar power for a ward" },
   ] satisfies GivingTier[],
   supplyItems: [
     "New, sealed sanitary pads",
